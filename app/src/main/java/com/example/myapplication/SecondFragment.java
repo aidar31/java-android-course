@@ -18,8 +18,7 @@ public class SecondFragment extends Fragment {
     @Override
     public View onCreateView(
             @NonNull LayoutInflater inflater, ViewGroup container,
-            Bundle savedInstanceState
-    ) {
+            Bundle savedInstanceState) {
 
         binding = FragmentSecondBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -29,10 +28,22 @@ public class SecondFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        binding.buttonSecond.setOnClickListener(v ->
-                NavHostFragment.findNavController(SecondFragment.this)
-                        .navigate(R.id.action_SecondFragment_to_FirstFragment)
-        );
+        String name = getArguments() != null ? getArguments().getString("userName") : "";
+
+        binding.buttonBack.setOnClickListener(v -> NavHostFragment.findNavController(SecondFragment.this)
+                .navigate(R.id.action_SecondFragment_to_FirstFragment));
+
+        binding.buttonNext.setOnClickListener(v -> {
+            int selectedId = binding.radioGroup.getCheckedRadioButtonId();
+            String choice = (selectedId == R.id.radio1) ? "Вариант А" : "Вариант Б";
+
+            Bundle bundle = new Bundle();
+            bundle.putString("userName", name);
+            bundle.putString("userChoice", choice);
+
+            NavHostFragment.findNavController(SecondFragment.this)
+                    .navigate(R.id.action_SecondFragment_to_ThirdFragment, bundle);
+        });
     }
 
     @Override
