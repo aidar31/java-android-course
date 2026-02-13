@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <style>
+        body, html, #map { height: 100%; margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        var map = L.map('map').setView([52.2873, 76.9671], 13);
+
+        var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+        var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}');
+        var terrain = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png');
+
+        osm.addTo(map);
+
+        var locations = {
+            "Дом": [52.2873, 76.9671],
+            "Парк": [52.2830, 76.9450],
+            "Университет": [52.2980, 76.9310],
+            "Магазин": [52.2750, 76.9700],
+            "Кино": [52.2910, 76.9550],
+            "Спорт": [52.3050, 76.9200]
+        };
+
+        var markers = {};
+        for (var key in locations) {
+            markers[key] = L.marker(locations[key]).addTo(map).bindPopup(key);
+        }
+
+        function moveTo(name) {
+            if (markers[name]) {
+                map.flyTo(locations[name], 16);
+                markers[name].openPopup();
+            }
+        }
+
+        function setLayer(type) {
+            map.removeLayer(osm);
+            map.removeLayer(satellite);
+            map.removeLayer(terrain);
+            if(type === 'normal') osm.addTo(map);
+            if(type === 'satellite') satellite.addTo(map);
+            if(type === 'terrain') terrain.addTo(map);
+        }
+    </script>
+</body>
+</html>

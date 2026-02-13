@@ -55,16 +55,21 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        int id = item.getItemId();
+        FirstFragment fragment = (FirstFragment) getSupportFragmentManager()
+                .getPrimaryNavigationFragment()
+                .getChildFragmentManager()
+                .getFragments().get(0);
 
-        //noinspection SimplifiableIfStatement
-        if (id == R.id.action_settings) {
-            return true;
+        if (fragment != null && fragment.getView() != null) {
+            int id = item.getItemId();
+            if (id == R.id.type_normal) {
+                fragment.changeMapLayer("normal");
+            } else if (id == R.id.type_satellite) {
+                fragment.changeMapLayer("satellite");
+            } else if (id == R.id.type_terrain) {
+                fragment.changeMapLayer("terrain");
+            }
         }
-
         return super.onOptionsItemSelected(item);
     }
 
